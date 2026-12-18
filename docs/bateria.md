@@ -11,7 +11,7 @@ Resultados de **um relógio, em um teste curto**. Servem de referência, não de
 2. **A depuração sem fio inflou os números.** Boa parte do gasto veio do Wi-Fi acordando o relógio; no uso normal, espere bem menos.
 3. **Brasa e Faísca emitem menos luz**, então em teoria gastam menos. A medição não confirmou isso.
 
-O gasto com a tela ligada não foi medido.
+O gasto com a tela ligada não foi medido, nem o da LCD.
 
 ## Teórico: luz emitida
 

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Retro LCD</string>
+  <string name="cfg_color">Display</string>
+  <string name="color_classic">Classic</string>
+  <string name="color_red">Red line</string>
+  <string name="color_negative">Negative</string>
+  <string name="color_gold">Gold</string>
+  <string name="color_teal">Green light</string>
+  <string name="color_amber">Amber light</string>
+  <string name="slot_feels">Feels like</string>
+  <string name="slot_stress">Stress</string>
+  <string name="slot_sleep">Sleep</string>
+</resources>

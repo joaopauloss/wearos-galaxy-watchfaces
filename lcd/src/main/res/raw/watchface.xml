@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  LCD: watchface digital retro (480x480, WFF 3 ou mais novo).
+  Cores de themeColor: 0 = visor, 1 = segmento aceso, 2 = segmento apagado,
+  3 = linha em volta do visor, 4 = segmento aceso na tela sempre ativa.
+  A tela sempre ativa repete o modo normal com as cores invertidas: fundo preto
+  e segmentos na cor do visor. Cada peca existe em dobro e a Variant de alpha
+  escolhe qual aparece; os segundos e os segmentos apagados somem: ali a tela so muda por minuto
+  e cada pixel aceso gasta bateria.
+  As fontes lcd_* sao geradas por tools/lcdfont.py.
+-->
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:36"/>
+
+  <UserConfigurations>
+    <ColorConfiguration id="themeColor" displayName="cfg_color" defaultValue="0">
+      <ColorOption id="0" displayName="color_classic" colors="#FFBEC7AC #FF14180F #1414180F #FF3F86C6 #FFBEC7AC"/>
+      <ColorOption id="1" displayName="color_red" colors="#FFBEC7AC #FF14180F #1414180F #FFD23A2E #FFBEC7AC"/>
+      <ColorOption id="2" displayName="color_negative" colors="#FF10130F #FFC6D1B4 #14C6D1B4 #FF7E857A #FFC6D1B4"/>
+      <ColorOption id="3" displayName="color_gold" colors="#FFC9C49C #FF1A1608 #141A1608 #FFD6A93F #FFC9C49C"/>
+      <ColorOption id="4" displayName="color_teal" colors="#FF4FDCC0 #FF04241D #1404241D #FF2B8F7C #FF4FDCC0"/>
+      <ColorOption id="5" displayName="color_amber" colors="#FFE5AE3A #FF261803 #14261803 #FFA87820 #FFE5AE3A"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+
+  <Scene backgroundColor="#FF000000">
+
+    <!-- Linha em volta do visor redondo, nos dois modos -->
+    <PartImage x="0" y="0" width="480" height="480" tintColor="[CONFIGURATION.themeColor.3]">
+      <Image resource="lcd_frame"/>
+    </PartImage>
+
+    <Group name="active" x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="480" height="480" tintColor="[CONFIGURATION.themeColor.0]">
+        <Image resource="lcd_panel"/>
+      </PartImage>
+
+      <!-- Textos impressos no proprio visor; "ALARM" abre o alarme -->
+      <PartText x="140" y="26" width="200" height="20">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">WATER RESIST</Font></Text>
+      </PartText>
+      <PartText x="160" y="420" width="160" height="34">
+        <Launch target="ALARM"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">ALARM</Font></Text>
+      </PartText>
+
+      <!-- Filetes entre as janelas do visor -->
+      <PartDraw x="0" y="0" width="480" height="480">
+        <Rectangle x="74" y="111" width="332" height="2"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="46" y="177" width="388" height="3"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="46" y="302" width="388" height="3"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="74" y="367" width="332" height="2"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="179" y="118" width="2" height="52"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="299" y="118" width="2" height="52"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="169" y="311" width="2" height="50"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+        <Rectangle x="279" y="311" width="2" height="50"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+      </PartDraw>
+
+      <!-- Data -->
+      <Group name="date" x="104" y="62" width="272" height="48">
+        <Launch target="CALENDAR"/>
+      <PartText x="0" y="4" width="272" height="42">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="54" color="[CONFIGURATION.themeColor.1]"><Upper><Template>%s %s-%s<Parameter expression="subText([DAY_OF_WEEK_S], 0, 3)"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_Z]"/></Template></Upper></Font></Text>
+      </PartText>
+      </Group>
+
+      <!-- Clima: temperatura e chuva vem do sistema; a sensacao e uma complicacao -->
+      <PartText x="62" y="115" width="114" height="18">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">TEMP</Font></Text>
+      </PartText>
+      <PartText x="304" y="115" width="114" height="18">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">CHUVA</Font></Text>
+      </PartText>
+      <Condition>
+        <Expressions><Expression name="has_weather"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression></Expressions>
+        <Compare expression="has_weather">
+      <PartText x="62" y="136" width="114" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]"><Template>%d°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
+      </PartText>
+      <PartText x="304" y="136" width="114" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]"><Template>%d%%<Parameter expression="[WEATHER.CHANCE_OF_PRECIPITATION]"/></Template></Font></Text>
+      </PartText>
+        </Compare>
+        <Default>
+      <PartText x="62" y="136" width="114" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]">--</Font></Text>
+      </PartText>
+      <PartText x="304" y="136" width="114" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]">--</Font></Text>
+      </PartText>
+        </Default>
+      </Condition>
+
+      <!-- Hora, com os segmentos apagados ao fundo -->
+      <PartText x="46" y="184" width="316" height="114">
+        <Text align="START"><Font family="lcd_time" size="150" color="[CONFIGURATION.themeColor.2]">88:88</Font></Text>
+      </PartText>
+      <PartText x="362" y="236" width="76" height="60">
+        <Text align="START"><Font family="lcd_time" size="78" color="[CONFIGURATION.themeColor.2]">88</Font></Text>
+      </PartText>
+      <Condition>
+        <Expressions><Expression name="is_24h"><![CDATA[[IS_24_HOUR_MODE]]]></Expression></Expressions>
+        <Compare expression="is_24h">
+      <PartText x="46" y="184" width="316" height="114">
+        <Text align="START"><Font family="lcd_time" size="150" color="[CONFIGURATION.themeColor.1]"><Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+      </PartText>
+        </Compare>
+        <Default>
+      <PartText x="46" y="184" width="316" height="114">
+        <Text align="START"><Font family="lcd_time" size="150" color="[CONFIGURATION.themeColor.1]"><Template>%s:%s<Parameter expression="[HOUR_1_12_Z]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+      </PartText>
+        </Default>
+      </Condition>
+      <PartText x="362" y="236" width="76" height="60">
+        <Text align="START"><Font family="lcd_time" size="78" color="[CONFIGURATION.themeColor.1]"><Template>%s<Parameter expression="[SECOND_Z]"/></Template></Font></Text>
+      </PartText>
+      <Condition>
+        <Expressions><Expression name="is_24h_label"><![CDATA[[IS_24_HOUR_MODE]]]></Expression></Expressions>
+        <Compare expression="is_24h_label">
+      <PartText x="362" y="190" width="76" height="22">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">24H</Font></Text>
+      </PartText>
+        </Compare>
+        <Default>
+      <PartText x="362" y="190" width="76" height="22">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]"><Template>%s<Parameter expression="[AMPM_STRING_ENG]"/></Template></Font></Text>
+      </PartText>
+        </Default>
+      </Condition>
+
+      <!-- Batimentos -->
+      <Group name="heart_rate" x="62" y="305" width="104" height="61">
+        <Launch target="HEALTH_HEART_RATE"/>
+      <PartText x="0" y="0" width="104" height="18">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">BPM</Font></Text>
+      </PartText>
+      <Condition>
+        <Expressions><Expression name="has_hr"><![CDATA[[HEART_RATE] > 0]]></Expression></Expressions>
+        <Compare expression="has_hr">
+      <PartText x="0" y="22" width="104" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]"><Template>%d<Parameter expression="[HEART_RATE]"/></Template></Font></Text>
+      </PartText>
+        </Compare>
+        <Default>
+      <PartText x="0" y="22" width="104" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]">--</Font></Text>
+      </PartText>
+        </Default>
+      </Condition>
+      </Group>
+
+      <!-- Bateria: um bloco a cada 10% -->
+      <Group name="battery" x="112" y="374" width="256" height="40">
+        <Launch target="BATTERY_STATUS"/>
+        <PartDraw x="0" y="0" width="256" height="40">
+          <Rectangle x="0" y="6" width="170" height="28"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+          <Rectangle x="170" y="14" width="5" height="12"><Fill color="[CONFIGURATION.themeColor.1]"/></Rectangle>
+          <Rectangle x="3" y="9" width="164" height="22"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+          <Rectangle x="5" y="11" width="160" height="18"><Fill color="[CONFIGURATION.themeColor.1]"/><Transform target="width" value="clamp(round([BATTERY_PERCENT] / 10), 1, 10) * 16"/></Rectangle>
+          <Rectangle x="19" y="11" width="2" height="18"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+          <Rectangle x="35" y="11" width="2" height="18"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+          <Rectangle x="51" y="11" width="2" height="18"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+          <Rectangle x="67" y="11" width="2" height="18"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+          <Rectangle x="83" y="11" width="2" height="18"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+          <Rectangle x="99" y="11" width="2" height="18"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+          <Rectangle x="115" y="11" width="2" height="18"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+          <Rectangle x="131" y="11" width="2" height="18"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+          <Rectangle x="147" y="11" width="2" height="18"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+          <Rectangle x="163" y="11" width="2" height="18"><Fill color="[CONFIGURATION.themeColor.0]"/></Rectangle>
+        </PartDraw>
+      <PartText x="178" y="1" width="78" height="38">
+        <Text align="END" isAutoSize="TRUE"><Font family="lcd_text" size="40" color="[CONFIGURATION.themeColor.1]"><Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+      </PartText>
+      </Group>
+    </Group>
+
+    <Group name="ambient" x="0" y="0" width="480" height="480" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+
+      <!-- Textos impressos no proprio visor; "ALARM" abre o alarme -->
+      <PartText x="140" y="26" width="200" height="20">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">WATER RESIST</Font></Text>
+      </PartText>
+      <PartText x="160" y="420" width="160" height="34">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">ALARM</Font></Text>
+      </PartText>
+
+      <!-- Filetes entre as janelas do visor -->
+      <PartDraw x="0" y="0" width="480" height="480">
+        <Rectangle x="74" y="111" width="332" height="2"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+        <Rectangle x="46" y="177" width="388" height="3"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+        <Rectangle x="46" y="302" width="388" height="3"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+        <Rectangle x="74" y="367" width="332" height="2"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+        <Rectangle x="179" y="118" width="2" height="52"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+        <Rectangle x="299" y="118" width="2" height="52"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+        <Rectangle x="169" y="311" width="2" height="50"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+        <Rectangle x="279" y="311" width="2" height="50"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+      </PartDraw>
+
+      <!-- Data -->
+      <Group name="date_aod" x="104" y="62" width="272" height="48">
+      <PartText x="0" y="4" width="272" height="42">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="54" color="[CONFIGURATION.themeColor.4]"><Upper><Template>%s %s-%s<Parameter expression="subText([DAY_OF_WEEK_S], 0, 3)"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_Z]"/></Template></Upper></Font></Text>
+      </PartText>
+      </Group>
+
+      <!-- Clima: temperatura e chuva vem do sistema; a sensacao e uma complicacao -->
+      <PartText x="62" y="115" width="114" height="18">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">TEMP</Font></Text>
+      </PartText>
+      <PartText x="304" y="115" width="114" height="18">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">CHUVA</Font></Text>
+      </PartText>
+      <Condition>
+        <Expressions><Expression name="has_weather_aod"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression></Expressions>
+        <Compare expression="has_weather_aod">
+      <PartText x="62" y="136" width="114" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]"><Template>%d°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
+      </PartText>
+      <PartText x="304" y="136" width="114" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]"><Template>%d%%<Parameter expression="[WEATHER.CHANCE_OF_PRECIPITATION]"/></Template></Font></Text>
+      </PartText>
+        </Compare>
+        <Default>
+      <PartText x="62" y="136" width="114" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]">--</Font></Text>
+      </PartText>
+      <PartText x="304" y="136" width="114" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]">--</Font></Text>
+      </PartText>
+        </Default>
+      </Condition>
+
+      <!-- Hora, com os segmentos apagados ao fundo -->
+      
+      <Condition>
+        <Expressions><Expression name="is_24h_aod"><![CDATA[[IS_24_HOUR_MODE]]]></Expression></Expressions>
+        <Compare expression="is_24h_aod">
+      <PartText x="46" y="184" width="316" height="114">
+        <Text align="START"><Font family="lcd_time" size="150" color="[CONFIGURATION.themeColor.4]"><Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+      </PartText>
+        </Compare>
+        <Default>
+      <PartText x="46" y="184" width="316" height="114">
+        <Text align="START"><Font family="lcd_time" size="150" color="[CONFIGURATION.themeColor.4]"><Template>%s:%s<Parameter expression="[HOUR_1_12_Z]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+      </PartText>
+        </Default>
+      </Condition>
+      
+      <Condition>
+        <Expressions><Expression name="is_24h_label_aod"><![CDATA[[IS_24_HOUR_MODE]]]></Expression></Expressions>
+        <Compare expression="is_24h_label_aod">
+      <PartText x="362" y="190" width="76" height="22">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">24H</Font></Text>
+      </PartText>
+        </Compare>
+        <Default>
+      <PartText x="362" y="190" width="76" height="22">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]"><Template>%s<Parameter expression="[AMPM_STRING_ENG]"/></Template></Font></Text>
+      </PartText>
+        </Default>
+      </Condition>
+
+      <!-- Batimentos -->
+      <Group name="heart_rate_aod" x="62" y="305" width="104" height="61">
+      <PartText x="0" y="0" width="104" height="18">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">BPM</Font></Text>
+      </PartText>
+      <Condition>
+        <Expressions><Expression name="has_hr_aod"><![CDATA[[HEART_RATE] > 0]]></Expression></Expressions>
+        <Compare expression="has_hr_aod">
+      <PartText x="0" y="22" width="104" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]"><Template>%d<Parameter expression="[HEART_RATE]"/></Template></Font></Text>
+      </PartText>
+        </Compare>
+        <Default>
+      <PartText x="0" y="22" width="104" height="38">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]">--</Font></Text>
+      </PartText>
+        </Default>
+      </Condition>
+      </Group>
+
+      <!-- Bateria: um bloco a cada 10% -->
+      <Group name="battery_aod" x="112" y="374" width="256" height="40">
+        <PartDraw x="0" y="0" width="256" height="40">
+          <Rectangle x="0" y="6" width="170" height="28"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+          <Rectangle x="170" y="14" width="5" height="12"><Fill color="[CONFIGURATION.themeColor.4]"/></Rectangle>
+          <Rectangle x="3" y="9" width="164" height="22"><Fill color="#FF000000"/></Rectangle>
+          <Rectangle x="5" y="11" width="160" height="18"><Fill color="[CONFIGURATION.themeColor.4]"/><Transform target="width" value="clamp(round([BATTERY_PERCENT] / 10), 1, 10) * 16"/></Rectangle>
+          <Rectangle x="19" y="11" width="2" height="18"><Fill color="#FF000000"/></Rectangle>
+          <Rectangle x="35" y="11" width="2" height="18"><Fill color="#FF000000"/></Rectangle>
+          <Rectangle x="51" y="11" width="2" height="18"><Fill color="#FF000000"/></Rectangle>
+          <Rectangle x="67" y="11" width="2" height="18"><Fill color="#FF000000"/></Rectangle>
+          <Rectangle x="83" y="11" width="2" height="18"><Fill color="#FF000000"/></Rectangle>
+          <Rectangle x="99" y="11" width="2" height="18"><Fill color="#FF000000"/></Rectangle>
+          <Rectangle x="115" y="11" width="2" height="18"><Fill color="#FF000000"/></Rectangle>
+          <Rectangle x="131" y="11" width="2" height="18"><Fill color="#FF000000"/></Rectangle>
+          <Rectangle x="147" y="11" width="2" height="18"><Fill color="#FF000000"/></Rectangle>
+          <Rectangle x="163" y="11" width="2" height="18"><Fill color="#FF000000"/></Rectangle>
+        </PartDraw>
+      <PartText x="178" y="1" width="78" height="38">
+        <Text align="END" isAutoSize="TRUE"><Font family="lcd_text" size="40" color="[CONFIGURATION.themeColor.4]"><Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+      </PartText>
+      </Group>
+    </Group>
+
+    <!-- Sensacao termica (Samsung Weather) -->
+    <ComplicationSlot slotId="1" name="feels" displayName="slot_feels" x="182" y="115" width="116" height="61" supportedTypes="SHORT_TEXT EMPTY">
+      <BoundingBox x="0" y="0" width="116" height="61"/>
+      <DefaultProviderPolicy primaryProvider="com.samsung.android.watch.weather/com.samsung.android.watch.weather.complication.FeelsLikeTempComplicationService" primaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+      <Complication type="SHORT_TEXT">
+      <PartText x="0" y="0" width="116" height="18"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">SENSAÇÃO</Font></Text>
+      </PartText>
+      <PartText x="0" y="0" width="116" height="18" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">SENSAÇÃO</Font></Text>
+      </PartText>
+      <PartText x="0" y="22" width="116" height="38"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font></Text>
+      </PartText>
+      <PartText x="0" y="22" width="116" height="38" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font></Text>
+      </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+      <PartText x="0" y="0" width="116" height="18"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">SENSAÇÃO</Font></Text>
+      </PartText>
+      <PartText x="0" y="0" width="116" height="18" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">SENSAÇÃO</Font></Text>
+      </PartText>
+      <PartText x="0" y="22" width="116" height="38"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]">--</Font></Text>
+      </PartText>
+      <PartText x="0" y="22" width="116" height="38" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]">--</Font></Text>
+      </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+    <!-- Estresse (Samsung Health): o app so envia o icone, nunca o nivel.
+         Por isso a celula e um atalho; se outro provedor enviar texto, ele aparece. -->
+    <ComplicationSlot slotId="2" name="stress" displayName="slot_stress" x="172" y="305" width="106" height="61" supportedTypes="MONOCHROMATIC_IMAGE SHORT_TEXT EMPTY">
+      <BoundingBox x="0" y="0" width="106" height="61"/>
+      <DefaultProviderPolicy primaryProvider="com.samsung.android.wear.shealth/com.samsung.android.wear.shealth.complications.stress.StressComplicationProviderService" primaryProviderType="MONOCHROMATIC_IMAGE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+      <Complication type="MONOCHROMATIC_IMAGE">
+      <PartText x="0" y="0" width="106" height="18"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">ESTRESSE</Font></Text>
+      </PartText>
+      <PartText x="0" y="0" width="106" height="18" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">ESTRESSE</Font></Text>
+      </PartText>
+      <PartImage x="5" y="25" width="32" height="32" tintColor="[CONFIGURATION.themeColor.1]"><Variant mode="AMBIENT" target="alpha" value="0"/><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>
+      <PartImage x="5" y="25" width="32" height="32" tintColor="[CONFIGURATION.themeColor.4]" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>
+      <PartText x="40" y="22" width="64" height="38"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="42" color="[CONFIGURATION.themeColor.1]">VER</Font></Text>
+      </PartText>
+      <PartText x="40" y="22" width="64" height="38" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="42" color="[CONFIGURATION.themeColor.4]">VER</Font></Text>
+      </PartText>
+      </Complication>
+      <Complication type="SHORT_TEXT">
+      <PartText x="0" y="0" width="106" height="18"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">ESTRESSE</Font></Text>
+      </PartText>
+      <PartText x="0" y="0" width="106" height="18" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">ESTRESSE</Font></Text>
+      </PartText>
+      <PartText x="5" y="22" width="96" height="38"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font></Text>
+      </PartText>
+      <PartText x="5" y="22" width="96" height="38" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font></Text>
+      </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+      <PartText x="0" y="0" width="106" height="18"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">ESTRESSE</Font></Text>
+      </PartText>
+      <PartText x="0" y="0" width="106" height="18" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">ESTRESSE</Font></Text>
+      </PartText>
+      <PartText x="0" y="22" width="106" height="38"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]">--</Font></Text>
+      </PartText>
+      <PartText x="0" y="22" width="106" height="38" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]">--</Font></Text>
+      </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+    <!-- Sono (Samsung Health), no formato "7h 12m" -->
+    <ComplicationSlot slotId="3" name="sleep" displayName="slot_sleep" x="282" y="305" width="136" height="61" supportedTypes="SHORT_TEXT EMPTY">
+      <BoundingBox x="0" y="0" width="136" height="61"/>
+      <DefaultProviderPolicy primaryProvider="com.samsung.android.wear.shealth/com.samsung.android.wear.shealth.complications.sleep.SleepComplicationProviderService" primaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+      <Complication type="SHORT_TEXT">
+      <PartText x="0" y="0" width="136" height="18"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">SONO</Font></Text>
+      </PartText>
+      <PartText x="0" y="0" width="136" height="18" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">SONO</Font></Text>
+      </PartText>
+      <PartText x="0" y="22" width="136" height="38"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+      </PartText>
+      <PartText x="0" y="22" width="136" height="38" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+      </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+      <PartText x="0" y="0" width="136" height="18"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.1]">SONO</Font></Text>
+      </PartText>
+      <PartText x="0" y="0" width="136" height="18" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" letterSpacing="0.03" color="[CONFIGURATION.themeColor.4]">SONO</Font></Text>
+      </PartText>
+      <PartText x="0" y="22" width="136" height="38"><Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.1]">--</Font></Text>
+      </PartText>
+      <PartText x="0" y="22" width="136" height="38" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="lcd_text" size="46" color="[CONFIGURATION.themeColor.4]">--</Font></Text>
+      </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+  </Scene>
+</WatchFace>
