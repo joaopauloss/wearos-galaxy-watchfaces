@@ -6,7 +6,7 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 
-rootProject.name = "watchfaces"
+rootProject.name = "wearos-galaxy-watchfaces"
 
 // Cada pasta com um watchface.xml e uma watchface; pasta nova entra sozinha.
 rootDir.listFiles()!!.sorted()
