@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Faísca</string>
+  <string name="slot_sleep">Sono</string>
+  <string name="cfg_theme">Tema</string>
+  <string name="theme_ember">Brasa</string>
+  <string name="theme_ice">Gelo</string>
+  <string name="theme_forest">Floresta</string>
+  <string name="theme_violet">Violeta</string>
+  <string name="theme_mono">Mono</string>
+  <string name="theme_aurora">Aurora</string>
+</resources>

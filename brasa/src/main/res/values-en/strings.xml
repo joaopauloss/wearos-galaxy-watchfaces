@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Ember</string>
+  <string name="slot_feels">Feels like</string>
+  <string name="slot_sleep">Sleep</string>
+  <string name="cfg_theme">Theme</string>
+  <string name="theme_ember">Ember</string>
+  <string name="theme_ice">Ice</string>
+  <string name="theme_forest">Forest</string>
+  <string name="theme_violet">Violet</string>
+  <string name="theme_mono">Mono</string>
+  <string name="theme_aurora">Aurora</string>
+</resources>

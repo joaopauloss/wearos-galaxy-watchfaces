@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/faiscaart.py a partir de tools/faisca.xml. Edite o modelo, nao este arquivo. -->
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:36"/>
+
+  <UserConfigurations>
+    <ListConfiguration id="theme" displayName="cfg_theme" defaultValue="ember">
+      <ListOption id="ember" displayName="theme_ember" icon="theme_ember"/>
+      <ListOption id="ice" displayName="theme_ice" icon="theme_ice"/>
+      <ListOption id="forest" displayName="theme_forest" icon="theme_forest"/>
+      <ListOption id="violet" displayName="theme_violet" icon="theme_violet"/>
+      <ListOption id="mono" displayName="theme_mono" icon="theme_mono"/>
+      <ListOption id="aurora" displayName="theme_aurora" icon="theme_aurora"/>
+    </ListConfiguration>
+  </UserConfigurations>
+
+  <BitmapFonts>
+    <BitmapFont name="hours_ember">
+      <Character name="0" resource="faisca_h0_ember" width="86" height="78"/>
+      <Character name="1" resource="faisca_h1_ember" width="86" height="78"/>
+      <Character name="2" resource="faisca_h2_ember" width="86" height="78"/>
+      <Character name="3" resource="faisca_h3_ember" width="86" height="78"/>
+      <Character name="4" resource="faisca_h4_ember" width="86" height="78"/>
+      <Character name="5" resource="faisca_h5_ember" width="86" height="78"/>
+      <Character name="6" resource="faisca_h6_ember" width="86" height="78"/>
+      <Character name="7" resource="faisca_h7_ember" width="86" height="78"/>
+      <Character name="8" resource="faisca_h8_ember" width="86" height="78"/>
+      <Character name="9" resource="faisca_h9_ember" width="86" height="78"/>
+    </BitmapFont>
+    <BitmapFont name="hours_ice">
+      <Character name="0" resource="faisca_h0_ice" width="86" height="78"/>
+      <Character name="1" resource="faisca_h1_ice" width="86" height="78"/>
+      <Character name="2" resource="faisca_h2_ice" width="86" height="78"/>
+      <Character name="3" resource="faisca_h3_ice" width="86" height="78"/>
+      <Character name="4" resource="faisca_h4_ice" width="86" height="78"/>
+      <Character name="5" resource="faisca_h5_ice" width="86" height="78"/>
+      <Character name="6" resource="faisca_h6_ice" width="86" height="78"/>
+      <Character name="7" resource="faisca_h7_ice" width="86" height="78"/>
+      <Character name="8" resource="faisca_h8_ice" width="86" height="78"/>
+      <Character name="9" resource="faisca_h9_ice" width="86" height="78"/>
+    </BitmapFont>
+    <BitmapFont name="hours_forest">
+      <Character name="0" resource="faisca_h0_forest" width="86" height="78"/>
+      <Character name="1" resource="faisca_h1_forest" width="86" height="78"/>
+      <Character name="2" resource="faisca_h2_forest" width="86" height="78"/>
+      <Character name="3" resource="faisca_h3_forest" width="86" height="78"/>
+      <Character name="4" resource="faisca_h4_forest" width="86" height="78"/>
+      <Character name="5" resource="faisca_h5_forest" width="86" height="78"/>
+      <Character name="6" resource="faisca_h6_forest" width="86" height="78"/>
+      <Character name="7" resource="faisca_h7_forest" width="86" height="78"/>
+      <Character name="8" resource="faisca_h8_forest" width="86" height="78"/>
+      <Character name="9" resource="faisca_h9_forest" width="86" height="78"/>
+    </BitmapFont>
+    <BitmapFont name="hours_violet">
+      <Character name="0" resource="faisca_h0_violet" width="86" height="78"/>
+      <Character name="1" resource="faisca_h1_violet" width="86" height="78"/>
+      <Character name="2" resource="faisca_h2_violet" width="86" height="78"/>
+      <Character name="3" resource="faisca_h3_violet" width="86" height="78"/>
+      <Character name="4" resource="faisca_h4_violet" width="86" height="78"/>
+      <Character name="5" resource="faisca_h5_violet" width="86" height="78"/>
+      <Character name="6" resource="faisca_h6_violet" width="86" height="78"/>
+      <Character name="7" resource="faisca_h7_violet" width="86" height="78"/>
+      <Character name="8" resource="faisca_h8_violet" width="86" height="78"/>
+      <Character name="9" resource="faisca_h9_violet" width="86" height="78"/>
+    </BitmapFont>
+    <BitmapFont name="hours_mono">
+      <Character name="0" resource="faisca_h0_mono" width="86" height="78"/>
+      <Character name="1" resource="faisca_h1_mono" width="86" height="78"/>
+      <Character name="2" resource="faisca_h2_mono" width="86" height="78"/>
+      <Character name="3" resource="faisca_h3_mono" width="86" height="78"/>
+      <Character name="4" resource="faisca_h4_mono" width="86" height="78"/>
+      <Character name="5" resource="faisca_h5_mono" width="86" height="78"/>
+      <Character name="6" resource="faisca_h6_mono" width="86" height="78"/>
+      <Character name="7" resource="faisca_h7_mono" width="86" height="78"/>
+      <Character name="8" resource="faisca_h8_mono" width="86" height="78"/>
+      <Character name="9" resource="faisca_h9_mono" width="86" height="78"/>
+    </BitmapFont>
+    <BitmapFont name="hours_aurora">
+      <Character name="0" resource="faisca_h0_aurora" width="86" height="78"/>
+      <Character name="1" resource="faisca_h1_aurora" width="86" height="78"/>
+      <Character name="2" resource="faisca_h2_aurora" width="86" height="78"/>
+      <Character name="3" resource="faisca_h3_aurora" width="86" height="78"/>
+      <Character name="4" resource="faisca_h4_aurora" width="86" height="78"/>
+      <Character name="5" resource="faisca_h5_aurora" width="86" height="78"/>
+      <Character name="6" resource="faisca_h6_aurora" width="86" height="78"/>
+      <Character name="7" resource="faisca_h7_aurora" width="86" height="78"/>
+      <Character name="8" resource="faisca_h8_aurora" width="86" height="78"/>
+      <Character name="9" resource="faisca_h9_aurora" width="86" height="78"/>
+    </BitmapFont>
+    <BitmapFont name="minutes">
+      <Character name="0" resource="faisca_m0" width="86" height="78"/>
+      <Character name="1" resource="faisca_m1" width="86" height="78"/>
+      <Character name="2" resource="faisca_m2" width="86" height="78"/>
+      <Character name="3" resource="faisca_m3" width="86" height="78"/>
+      <Character name="4" resource="faisca_m4" width="86" height="78"/>
+      <Character name="5" resource="faisca_m5" width="86" height="78"/>
+      <Character name="6" resource="faisca_m6" width="86" height="78"/>
+      <Character name="7" resource="faisca_m7" width="86" height="78"/>
+      <Character name="8" resource="faisca_m8" width="86" height="78"/>
+      <Character name="9" resource="faisca_m9" width="86" height="78"/>
+    </BitmapFont>
+  </BitmapFonts>
+
+  <Scene backgroundColor="#FF000000">
+
+    <!-- Mostrador: faixas, placas e os quatro medidores, todos acesos por inteiro.
+         As formas escuras abaixo cobrem a parte que falta de cada medidor, que acende a partir da placa. -->
+    <Condition>
+      <Expressions>
+        <Expression name="ice"><![CDATA[[CONFIGURATION.theme] == "ice"]]></Expression>
+        <Expression name="forest"><![CDATA[[CONFIGURATION.theme] == "forest"]]></Expression>
+        <Expression name="violet"><![CDATA[[CONFIGURATION.theme] == "violet"]]></Expression>
+        <Expression name="mono"><![CDATA[[CONFIGURATION.theme] == "mono"]]></Expression>
+        <Expression name="aurora"><![CDATA[[CONFIGURATION.theme] == "aurora"]]></Expression>
+      </Expressions>
+      <Compare expression="ice">
+          <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="140"/><Image resource="faisca_dial_ice"/></PartImage>
+          <PartDraw x="0" y="0" width="480" height="480">
+            <!-- Temperatura: da minima a maxima do dia -->
+            <Rectangle x="118.05" y="74.00" width="67.95" height="12.0"><Fill color="#D00E2036"/><Transform target="width" value="67.95 - clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="119.05" centerY="102.00" width="44" height="44" startAngle="-41.23" endAngle="0.00"><Stroke color="#D00E2036" thickness="12.0"/><Transform target="endAngle" value="(0.00 + (-41.23) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="-67.99" endAngle="-41.23"><Stroke color="#D00E2036" thickness="12.0"/><Transform target="endAngle" value="(-41.23 + (-26.76) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Batimentos: do repouso (45 bpm) a maxima (190 bpm). Valores de exemplo: ajuste para o seu caso -->
+            <Rectangle x="294.00" y="74.00" width="67.95" height="12.0"><Fill color="#D00E2036"/><Transform target="x" value="294 + clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/><Transform target="width" value="67.95 - clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="360.95" centerY="102.00" width="44" height="44" startAngle="0.00" endAngle="41.23"><Stroke color="#D00E2036" thickness="12.0"/><Transform target="startAngle" value="(0.00 + (41.23) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="41.23" endAngle="67.99"><Stroke color="#D00E2036" thickness="12.0"/><Transform target="startAngle" value="(41.23 + (26.76) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Chance de chuva -->
+            <Rectangle x="102.38" y="378.50" width="83.62" height="12.0"><Fill color="#D00E2036"/><Transform target="width" value="83.62 - clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00), 0, 82.62)"/></Rectangle>
+            <Arc centerX="103.38" centerY="362.50" width="44" height="44" startAngle="180.00" endAngle="228.12"><Stroke color="#D00E2036" thickness="12.0"/><Transform target="startAngle" value="(180.00 + (48.12) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 82.62, 0, 18.48) / 18.48)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="228.12" endAngle="250.68"><Stroke color="#D00E2036" thickness="12.0"/><Transform target="startAngle" value="(228.12 + (22.56) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 101.10, 0, 80.90) / 80.90)"/></Arc>
+            <!-- O de baixo a direita, junto do sono, fica aceso por inteiro: o sono nao tem uma medida -->
+          </PartDraw>
+      </Compare>
+      <Compare expression="forest">
+          <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="140"/><Image resource="faisca_dial_forest"/></PartImage>
+          <PartDraw x="0" y="0" width="480" height="480">
+            <!-- Temperatura: da minima a maxima do dia -->
+            <Rectangle x="118.05" y="74.00" width="67.95" height="12.0"><Fill color="#D0122A18"/><Transform target="width" value="67.95 - clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="119.05" centerY="102.00" width="44" height="44" startAngle="-41.23" endAngle="0.00"><Stroke color="#D0122A18" thickness="12.0"/><Transform target="endAngle" value="(0.00 + (-41.23) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="-67.99" endAngle="-41.23"><Stroke color="#D0122A18" thickness="12.0"/><Transform target="endAngle" value="(-41.23 + (-26.76) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Batimentos: do repouso (45 bpm) a maxima (190 bpm). Valores de exemplo: ajuste para o seu caso -->
+            <Rectangle x="294.00" y="74.00" width="67.95" height="12.0"><Fill color="#D0122A18"/><Transform target="x" value="294 + clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/><Transform target="width" value="67.95 - clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="360.95" centerY="102.00" width="44" height="44" startAngle="0.00" endAngle="41.23"><Stroke color="#D0122A18" thickness="12.0"/><Transform target="startAngle" value="(0.00 + (41.23) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="41.23" endAngle="67.99"><Stroke color="#D0122A18" thickness="12.0"/><Transform target="startAngle" value="(41.23 + (26.76) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Chance de chuva -->
+            <Rectangle x="102.38" y="378.50" width="83.62" height="12.0"><Fill color="#D0122A18"/><Transform target="width" value="83.62 - clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00), 0, 82.62)"/></Rectangle>
+            <Arc centerX="103.38" centerY="362.50" width="44" height="44" startAngle="180.00" endAngle="228.12"><Stroke color="#D0122A18" thickness="12.0"/><Transform target="startAngle" value="(180.00 + (48.12) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 82.62, 0, 18.48) / 18.48)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="228.12" endAngle="250.68"><Stroke color="#D0122A18" thickness="12.0"/><Transform target="startAngle" value="(228.12 + (22.56) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 101.10, 0, 80.90) / 80.90)"/></Arc>
+            <!-- O de baixo a direita, junto do sono, fica aceso por inteiro: o sono nao tem uma medida -->
+          </PartDraw>
+      </Compare>
+      <Compare expression="violet">
+          <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="140"/><Image resource="faisca_dial_violet"/></PartImage>
+          <PartDraw x="0" y="0" width="480" height="480">
+            <!-- Temperatura: da minima a maxima do dia -->
+            <Rectangle x="118.05" y="74.00" width="67.95" height="12.0"><Fill color="#D028143A"/><Transform target="width" value="67.95 - clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="119.05" centerY="102.00" width="44" height="44" startAngle="-41.23" endAngle="0.00"><Stroke color="#D028143A" thickness="12.0"/><Transform target="endAngle" value="(0.00 + (-41.23) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="-67.99" endAngle="-41.23"><Stroke color="#D028143A" thickness="12.0"/><Transform target="endAngle" value="(-41.23 + (-26.76) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Batimentos: do repouso (45 bpm) a maxima (190 bpm). Valores de exemplo: ajuste para o seu caso -->
+            <Rectangle x="294.00" y="74.00" width="67.95" height="12.0"><Fill color="#D028143A"/><Transform target="x" value="294 + clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/><Transform target="width" value="67.95 - clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="360.95" centerY="102.00" width="44" height="44" startAngle="0.00" endAngle="41.23"><Stroke color="#D028143A" thickness="12.0"/><Transform target="startAngle" value="(0.00 + (41.23) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="41.23" endAngle="67.99"><Stroke color="#D028143A" thickness="12.0"/><Transform target="startAngle" value="(41.23 + (26.76) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Chance de chuva -->
+            <Rectangle x="102.38" y="378.50" width="83.62" height="12.0"><Fill color="#D028143A"/><Transform target="width" value="83.62 - clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00), 0, 82.62)"/></Rectangle>
+            <Arc centerX="103.38" centerY="362.50" width="44" height="44" startAngle="180.00" endAngle="228.12"><Stroke color="#D028143A" thickness="12.0"/><Transform target="startAngle" value="(180.00 + (48.12) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 82.62, 0, 18.48) / 18.48)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="228.12" endAngle="250.68"><Stroke color="#D028143A" thickness="12.0"/><Transform target="startAngle" value="(228.12 + (22.56) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 101.10, 0, 80.90) / 80.90)"/></Arc>
+            <!-- O de baixo a direita, junto do sono, fica aceso por inteiro: o sono nao tem uma medida -->
+          </PartDraw>
+      </Compare>
+      <Compare expression="mono">
+          <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="140"/><Image resource="faisca_dial_mono"/></PartImage>
+          <PartDraw x="0" y="0" width="480" height="480">
+            <!-- Temperatura: da minima a maxima do dia -->
+            <Rectangle x="118.05" y="74.00" width="67.95" height="12.0"><Fill color="#D01C1E20"/><Transform target="width" value="67.95 - clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="119.05" centerY="102.00" width="44" height="44" startAngle="-41.23" endAngle="0.00"><Stroke color="#D01C1E20" thickness="12.0"/><Transform target="endAngle" value="(0.00 + (-41.23) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="-67.99" endAngle="-41.23"><Stroke color="#D01C1E20" thickness="12.0"/><Transform target="endAngle" value="(-41.23 + (-26.76) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Batimentos: do repouso (45 bpm) a maxima (190 bpm). Valores de exemplo: ajuste para o seu caso -->
+            <Rectangle x="294.00" y="74.00" width="67.95" height="12.0"><Fill color="#D01C1E20"/><Transform target="x" value="294 + clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/><Transform target="width" value="67.95 - clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="360.95" centerY="102.00" width="44" height="44" startAngle="0.00" endAngle="41.23"><Stroke color="#D01C1E20" thickness="12.0"/><Transform target="startAngle" value="(0.00 + (41.23) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="41.23" endAngle="67.99"><Stroke color="#D01C1E20" thickness="12.0"/><Transform target="startAngle" value="(41.23 + (26.76) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Chance de chuva -->
+            <Rectangle x="102.38" y="378.50" width="83.62" height="12.0"><Fill color="#D01C1E20"/><Transform target="width" value="83.62 - clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00), 0, 82.62)"/></Rectangle>
+            <Arc centerX="103.38" centerY="362.50" width="44" height="44" startAngle="180.00" endAngle="228.12"><Stroke color="#D01C1E20" thickness="12.0"/><Transform target="startAngle" value="(180.00 + (48.12) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 82.62, 0, 18.48) / 18.48)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="228.12" endAngle="250.68"><Stroke color="#D01C1E20" thickness="12.0"/><Transform target="startAngle" value="(228.12 + (22.56) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 101.10, 0, 80.90) / 80.90)"/></Arc>
+            <!-- O de baixo a direita, junto do sono, fica aceso por inteiro: o sono nao tem uma medida -->
+          </PartDraw>
+      </Compare>
+      <Compare expression="aurora">
+          <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="140"/><Image resource="faisca_dial_aurora"/></PartImage>
+          <PartDraw x="0" y="0" width="480" height="480">
+            <!-- Temperatura: da minima a maxima do dia -->
+            <Rectangle x="118.05" y="74.00" width="67.95" height="12.0"><Fill color="#D016262A"/><Transform target="width" value="67.95 - clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="119.05" centerY="102.00" width="44" height="44" startAngle="-41.23" endAngle="0.00"><Stroke color="#D016262A" thickness="12.0"/><Transform target="endAngle" value="(0.00 + (-41.23) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="-67.99" endAngle="-41.23"><Stroke color="#D016262A" thickness="12.0"/><Transform target="endAngle" value="(-41.23 + (-26.76) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Batimentos: do repouso (45 bpm) a maxima (190 bpm). Valores de exemplo: ajuste para o seu caso -->
+            <Rectangle x="294.00" y="74.00" width="67.95" height="12.0"><Fill color="#D016262A"/><Transform target="x" value="294 + clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/><Transform target="width" value="67.95 - clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="360.95" centerY="102.00" width="44" height="44" startAngle="0.00" endAngle="41.23"><Stroke color="#D016262A" thickness="12.0"/><Transform target="startAngle" value="(0.00 + (41.23) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="41.23" endAngle="67.99"><Stroke color="#D016262A" thickness="12.0"/><Transform target="startAngle" value="(41.23 + (26.76) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Chance de chuva -->
+            <Rectangle x="102.38" y="378.50" width="83.62" height="12.0"><Fill color="#D016262A"/><Transform target="width" value="83.62 - clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00), 0, 82.62)"/></Rectangle>
+            <Arc centerX="103.38" centerY="362.50" width="44" height="44" startAngle="180.00" endAngle="228.12"><Stroke color="#D016262A" thickness="12.0"/><Transform target="startAngle" value="(180.00 + (48.12) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 82.62, 0, 18.48) / 18.48)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="228.12" endAngle="250.68"><Stroke color="#D016262A" thickness="12.0"/><Transform target="startAngle" value="(228.12 + (22.56) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 101.10, 0, 80.90) / 80.90)"/></Arc>
+            <!-- O de baixo a direita, junto do sono, fica aceso por inteiro: o sono nao tem uma medida -->
+          </PartDraw>
+      </Compare>
+      <Default>
+          <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="140"/><Image resource="faisca_dial_ember"/></PartImage>
+          <PartDraw x="0" y="0" width="480" height="480">
+            <!-- Temperatura: da minima a maxima do dia -->
+            <Rectangle x="118.05" y="74.00" width="67.95" height="12.0"><Fill color="#D0321114"/><Transform target="width" value="67.95 - clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="119.05" centerY="102.00" width="44" height="44" startAngle="-41.23" endAngle="0.00"><Stroke color="#D0321114" thickness="12.0"/><Transform target="endAngle" value="(0.00 + (-41.23) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="-67.99" endAngle="-41.23"><Stroke color="#D0321114" thickness="12.0"/><Transform target="endAngle" value="(-41.23 + (-26.76) * clamp(clamp(([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW]) * 178.77 / (clamp([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW], 1, 100)), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Batimentos: do repouso (45 bpm) a maxima (190 bpm). Valores de exemplo: ajuste para o seu caso -->
+            <Rectangle x="294.00" y="74.00" width="67.95" height="12.0"><Fill color="#D0321114"/><Transform target="x" value="294 + clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/><Transform target="width" value="67.95 - clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77), 0, 66.95)"/></Rectangle>
+            <Arc centerX="360.95" centerY="102.00" width="44" height="44" startAngle="0.00" endAngle="41.23"><Stroke color="#D0321114" thickness="12.0"/><Transform target="startAngle" value="(0.00 + (41.23) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 66.95, 0, 15.83) / 15.83)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="41.23" endAngle="67.99"><Stroke color="#D0321114" thickness="12.0"/><Transform target="startAngle" value="(41.23 + (26.76) * clamp(clamp((clamp([HEART_RATE], 45, 190) - 45) * 178.77 / (145), 0, 178.77) - 82.78, 0, 95.99) / 95.99)"/></Arc>
+            <!-- Chance de chuva -->
+            <Rectangle x="102.38" y="378.50" width="83.62" height="12.0"><Fill color="#D0321114"/><Transform target="width" value="83.62 - clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00), 0, 82.62)"/></Rectangle>
+            <Arc centerX="103.38" centerY="362.50" width="44" height="44" startAngle="180.00" endAngle="228.12"><Stroke color="#D0321114" thickness="12.0"/><Transform target="startAngle" value="(180.00 + (48.12) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 82.62, 0, 18.48) / 18.48)"/></Arc>
+            <Arc centerX="240.00" centerY="240.00" width="411.0" height="411.0" startAngle="228.12" endAngle="250.68"><Stroke color="#D0321114" thickness="12.0"/><Transform target="startAngle" value="(228.12 + (22.56) * clamp(clamp(([WEATHER.CHANCE_OF_PRECIPITATION]) * 182.00 / (100), 0, 182.00) - 101.10, 0, 80.90) / 80.90)"/></Arc>
+            <!-- O de baixo a direita, junto do sono, fica aceso por inteiro: o sono nao tem uma medida -->
+          </PartDraw>
+      </Default>
+    </Condition>
+
+    <!-- Temperatura -->
+    <Group name="temperature" x="98" y="101" width="60" height="60">
+      <PartImage x="19" y="0" width="23" height="23" tintColor="#FFFFFFFF"><Variant mode="AMBIENT" target="alpha" value="180"/><Image resource="ic_temp"/></PartImage>
+      <Condition>
+        <Expressions><Expression name="has_weather"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression></Expressions>
+        <Compare expression="has_weather">
+          <PartText x="0" y="32" width="60" height="28"><Variant mode="AMBIENT" target="alpha" value="180"/>
+            <Text align="CENTER" isAutoSize="TRUE"><Font family="SYNC_TO_DEVICE" size="25" color="#FFFFFFFF"><Template>%d°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
+          </PartText>
+        </Compare>
+        <Default>
+          <PartText x="0" y="32" width="60" height="28"><Variant mode="AMBIENT" target="alpha" value="180"/>
+            <Text align="CENTER" isAutoSize="TRUE"><Font family="SYNC_TO_DEVICE" size="25" color="#FFFFFFFF">--</Font></Text>
+          </PartText>
+        </Default>
+      </Condition>
+    </Group>
+
+    <!-- Bateria -->
+    <Group name="battery" x="190" y="88" width="100" height="66">
+      <Launch target="BATTERY_STATUS"/>
+      <PartDraw x="35" y="13" width="31" height="17"><Variant mode="AMBIENT" target="alpha" value="180"/>
+        <Rectangle x="0" y="0" width="27" height="17"><Fill color="#FFFFFFFF"/></Rectangle>
+        <Rectangle x="2" y="2" width="23" height="13"><Fill color="#FF120B07"/></Rectangle>
+        <Rectangle x="4" y="4" width="19" height="9"><Fill color="#FFFFFFFF"/><Transform target="width" value="clamp([BATTERY_PERCENT], 0, 100) * 0.19"/></Rectangle>
+        <Rectangle x="28" y="5" width="3" height="7"><Fill color="#FFFFFFFF"/></Rectangle>
+      </PartDraw>
+      <PartText x="10" y="35" width="80" height="26"><Variant mode="AMBIENT" target="alpha" value="180"/>
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="SYNC_TO_DEVICE" size="22" color="#FFFFFFFF"><Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+      </PartText>
+    </Group>
+
+    <!-- Batimentos -->
+    <Group name="heart_rate" x="322" y="101" width="60" height="60">
+      <Launch target="HEALTH_HEART_RATE"/>
+      <PartImage x="19" y="0" width="23" height="23" tintColor="#FFFFFFFF"><Variant mode="AMBIENT" target="alpha" value="180"/><Image resource="ic_heart_goal"/></PartImage>
+      <Condition>
+        <Expressions><Expression name="has_hr"><![CDATA[[HEART_RATE] > 0]]></Expression></Expressions>
+        <Compare expression="has_hr">
+          <PartText x="0" y="32" width="60" height="28"><Variant mode="AMBIENT" target="alpha" value="180"/>
+            <Text align="CENTER" isAutoSize="TRUE"><Font family="SYNC_TO_DEVICE" size="25" color="#FFFFFFFF"><Template>%d<Parameter expression="[HEART_RATE]"/></Template></Font></Text>
+          </PartText>
+        </Compare>
+        <Default>
+          <PartText x="0" y="32" width="60" height="28"><Variant mode="AMBIENT" target="alpha" value="180"/>
+            <Text align="CENTER" isAutoSize="TRUE"><Font family="SYNC_TO_DEVICE" size="25" color="#FFFFFFFF">--</Font></Text>
+          </PartText>
+        </Default>
+      </Condition>
+    </Group>
+
+    <!-- Hora e minutos. Sempre opacos: com transparencia no modo ambiente,
+         o relogio desliga a economia de energia da tela (display offload). -->
+    <Condition>
+      <Expressions>
+        <Expression name="ice"><![CDATA[[CONFIGURATION.theme] == "ice"]]></Expression>
+        <Expression name="forest"><![CDATA[[CONFIGURATION.theme] == "forest"]]></Expression>
+        <Expression name="violet"><![CDATA[[CONFIGURATION.theme] == "violet"]]></Expression>
+        <Expression name="mono"><![CDATA[[CONFIGURATION.theme] == "mono"]]></Expression>
+        <Expression name="aurora"><![CDATA[[CONFIGURATION.theme] == "aurora"]]></Expression>
+      </Expressions>
+      <Compare expression="ice">
+          <PartImage x="222" y="188" width="36" height="78"><Image resource="faisca_colon_ice"/></PartImage>
+          <DigitalClock x="50" y="188" width="380" height="78">
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="172" height="78">
+              <BitmapFont family="hours_ice" size="78"/>
+            </TimeText>
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="208" y="0" width="172" height="78">
+              <BitmapFont family="minutes" size="78"/>
+            </TimeText>
+          </DigitalClock>
+      </Compare>
+      <Compare expression="forest">
+          <PartImage x="222" y="188" width="36" height="78"><Image resource="faisca_colon_forest"/></PartImage>
+          <DigitalClock x="50" y="188" width="380" height="78">
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="172" height="78">
+              <BitmapFont family="hours_forest" size="78"/>
+            </TimeText>
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="208" y="0" width="172" height="78">
+              <BitmapFont family="minutes" size="78"/>
+            </TimeText>
+          </DigitalClock>
+      </Compare>
+      <Compare expression="violet">
+          <PartImage x="222" y="188" width="36" height="78"><Image resource="faisca_colon_violet"/></PartImage>
+          <DigitalClock x="50" y="188" width="380" height="78">
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="172" height="78">
+              <BitmapFont family="hours_violet" size="78"/>
+            </TimeText>
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="208" y="0" width="172" height="78">
+              <BitmapFont family="minutes" size="78"/>
+            </TimeText>
+          </DigitalClock>
+      </Compare>
+      <Compare expression="mono">
+          <PartImage x="222" y="188" width="36" height="78"><Image resource="faisca_colon_mono"/></PartImage>
+          <DigitalClock x="50" y="188" width="380" height="78">
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="172" height="78">
+              <BitmapFont family="hours_mono" size="78"/>
+            </TimeText>
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="208" y="0" width="172" height="78">
+              <BitmapFont family="minutes" size="78"/>
+            </TimeText>
+          </DigitalClock>
+      </Compare>
+      <Compare expression="aurora">
+          <PartImage x="222" y="188" width="36" height="78"><Image resource="faisca_colon_aurora"/></PartImage>
+          <DigitalClock x="50" y="188" width="380" height="78">
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="172" height="78">
+              <BitmapFont family="hours_aurora" size="78"/>
+            </TimeText>
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="208" y="0" width="172" height="78">
+              <BitmapFont family="minutes" size="78"/>
+            </TimeText>
+          </DigitalClock>
+      </Compare>
+      <Default>
+          <PartImage x="222" y="188" width="36" height="78"><Image resource="faisca_colon_ember"/></PartImage>
+          <DigitalClock x="50" y="188" width="380" height="78">
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="172" height="78">
+              <BitmapFont family="hours_ember" size="78"/>
+            </TimeText>
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="208" y="0" width="172" height="78">
+              <BitmapFont family="minutes" size="78"/>
+            </TimeText>
+          </DigitalClock>
+      </Default>
+    </Condition>
+
+    <!-- Chance de chuva -->
+    <Group name="rain" x="96" y="313" width="64" height="60">
+      <Condition>
+        <Expressions><Expression name="has_forecast"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression></Expressions>
+        <Compare expression="has_forecast">
+          <PartText x="0" y="0" width="64" height="28"><Variant mode="AMBIENT" target="alpha" value="180"/>
+            <Text align="CENTER" isAutoSize="TRUE"><Font family="SYNC_TO_DEVICE" size="25" color="#FFFFFFFF"><Template>%d%%<Parameter expression="[WEATHER.CHANCE_OF_PRECIPITATION]"/></Template></Font></Text>
+          </PartText>
+        </Compare>
+        <Default>
+          <PartText x="0" y="0" width="64" height="28"><Variant mode="AMBIENT" target="alpha" value="180"/>
+            <Text align="CENTER" isAutoSize="TRUE"><Font family="SYNC_TO_DEVICE" size="25" color="#FFFFFFFF">--</Font></Text>
+          </PartText>
+        </Default>
+      </Condition>
+      <PartImage x="21" y="37" width="23" height="23" tintColor="#FFFFFFFF"><Variant mode="AMBIENT" target="alpha" value="180"/><Image resource="ic_rain"/></PartImage>
+    </Group>
+
+    <!-- Sono (Samsung Health), no formato 7h 12m -->
+    <ComplicationSlot slotId="3" name="sleep" displayName="slot_sleep" x="302" y="313" width="100" height="60" supportedTypes="SHORT_TEXT EMPTY" isCustomizable="FALSE">
+      <BoundingBox x="0" y="0" width="100" height="60"/>
+      <DefaultProviderPolicy primaryProvider="com.samsung.android.wear.shealth/com.samsung.android.wear.shealth.complications.sleep.SleepComplicationProviderService" primaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="39" y="37" width="23" height="23" tintColor="#FFFFFFFF"><Variant mode="AMBIENT" target="alpha" value="180"/><Image resource="ic_sleep"/></PartImage>
+        <PartText x="0" y="0" width="100" height="28"><Variant mode="AMBIENT" target="alpha" value="180"/>
+          <Text align="CENTER" isAutoSize="TRUE"><Font family="SYNC_TO_DEVICE" size="25" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+        </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartImage x="39" y="37" width="23" height="23" tintColor="#FFFFFFFF"><Variant mode="AMBIENT" target="alpha" value="180"/><Image resource="ic_sleep"/></PartImage>
+        <PartText x="0" y="0" width="100" height="28"><Variant mode="AMBIENT" target="alpha" value="180"/>
+          <Text align="CENTER" isAutoSize="TRUE"><Font family="SYNC_TO_DEVICE" size="25" color="#FFFFFFFF">--</Font></Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+    <!-- Segundos. Somem no modo ambiente com o grupo inteiro: se algo visivel ali
+         usar hora, minuto ou segundo fora do DigitalClock, o relogio desliga a
+         economia de energia da tela (display offload). -->
+    <Group name="seconds" x="182" y="277" width="116" height="116">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Condition>
+        <Expressions>
+          <Expression name="ice"><![CDATA[[CONFIGURATION.theme] == "ice"]]></Expression>
+          <Expression name="forest"><![CDATA[[CONFIGURATION.theme] == "forest"]]></Expression>
+          <Expression name="violet"><![CDATA[[CONFIGURATION.theme] == "violet"]]></Expression>
+          <Expression name="mono"><![CDATA[[CONFIGURATION.theme] == "mono"]]></Expression>
+          <Expression name="aurora"><![CDATA[[CONFIGURATION.theme] == "aurora"]]></Expression>
+        </Expressions>
+        <Compare expression="ice">
+            <PartImage x="0" y="0" width="116" height="116"><Image resource="faisca_seconds_ice"/></PartImage>
+        </Compare>
+        <Compare expression="forest">
+            <PartImage x="0" y="0" width="116" height="116"><Image resource="faisca_seconds_forest"/></PartImage>
+        </Compare>
+        <Compare expression="violet">
+            <PartImage x="0" y="0" width="116" height="116"><Image resource="faisca_seconds_violet"/></PartImage>
+        </Compare>
+        <Compare expression="mono">
+            <PartImage x="0" y="0" width="116" height="116"><Image resource="faisca_seconds_mono"/></PartImage>
+        </Compare>
+        <Compare expression="aurora">
+            <PartImage x="0" y="0" width="116" height="116"><Image resource="faisca_seconds_aurora"/></PartImage>
+        </Compare>
+        <Default>
+            <PartImage x="0" y="0" width="116" height="116"><Image resource="faisca_seconds_ember"/></PartImage>
+        </Default>
+      </Condition>
+      <PartDraw x="0" y="0" width="116" height="116">
+        <Arc centerX="58" centerY="58" width="104" height="104" startAngle="0" endAngle="360">
+          <Stroke color="#B80C0C0D" thickness="11"/>
+          <Transform target="startAngle" value="[SECOND] * 6"/>
+        </Arc>
+      </PartDraw>
+      <PartText x="18" y="40" width="80" height="36">
+        <Text align="CENTER" isAutoSize="TRUE"><Font family="brasa_text" size="37" color="#FFFFFFFF"><Template>%s<Parameter expression="[SECOND_Z]"/></Template></Font></Text>
+      </PartText>
+    </Group>
+
+    <!-- No lugar deles, a tela sempre ativa mostra o anel apagado -->
+    <Condition>
+      <Expressions>
+        <Expression name="ice"><![CDATA[[CONFIGURATION.theme] == "ice"]]></Expression>
+        <Expression name="forest"><![CDATA[[CONFIGURATION.theme] == "forest"]]></Expression>
+        <Expression name="violet"><![CDATA[[CONFIGURATION.theme] == "violet"]]></Expression>
+        <Expression name="mono"><![CDATA[[CONFIGURATION.theme] == "mono"]]></Expression>
+        <Expression name="aurora"><![CDATA[[CONFIGURATION.theme] == "aurora"]]></Expression>
+      </Expressions>
+      <Compare expression="ice">
+          <PartImage x="182" y="277" width="116" height="116" alpha="0"><Variant mode="AMBIENT" target="alpha" value="70"/><Image resource="faisca_seconds_ice"/></PartImage>
+      </Compare>
+      <Compare expression="forest">
+          <PartImage x="182" y="277" width="116" height="116" alpha="0"><Variant mode="AMBIENT" target="alpha" value="70"/><Image resource="faisca_seconds_forest"/></PartImage>
+      </Compare>
+      <Compare expression="violet">
+          <PartImage x="182" y="277" width="116" height="116" alpha="0"><Variant mode="AMBIENT" target="alpha" value="70"/><Image resource="faisca_seconds_violet"/></PartImage>
+      </Compare>
+      <Compare expression="mono">
+          <PartImage x="182" y="277" width="116" height="116" alpha="0"><Variant mode="AMBIENT" target="alpha" value="70"/><Image resource="faisca_seconds_mono"/></PartImage>
+      </Compare>
+      <Compare expression="aurora">
+          <PartImage x="182" y="277" width="116" height="116" alpha="0"><Variant mode="AMBIENT" target="alpha" value="70"/><Image resource="faisca_seconds_aurora"/></PartImage>
+      </Compare>
+      <Default>
+          <PartImage x="182" y="277" width="116" height="116" alpha="0"><Variant mode="AMBIENT" target="alpha" value="70"/><Image resource="faisca_seconds_ember"/></PartImage>
+      </Default>
+    </Condition>
+
+    <!-- Dia da semana, dia e mes -->
+    <PartText x="160" y="400" width="160" height="26"><Variant mode="AMBIENT" target="alpha" value="180"/>
+      <Text align="CENTER" isAutoSize="TRUE"><Font family="brasa_text" size="22" color="#FFC8C8C8"><Upper><Template>%s %s %s<Parameter expression="subText([DAY_OF_WEEK_S], 0, 3)"/><Parameter expression="[DAY_Z]"/><Parameter expression="subText([MONTH_S], 0, 3)"/></Template></Upper></Font></Text>
+    </PartText>
+
+  </Scene>
+</WatchFace>

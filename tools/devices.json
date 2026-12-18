@@ -1,0 +1,6 @@
+{
+  "ultra": {"name": "Galaxy Watch Ultra", "brand": "GALAXY", "label": "ULTRA", "wff": 4},
+  "watch6classic": {"name": "Galaxy Watch6 Classic (43 e 47 mm)", "brand": "GALAXY", "label": "CLASSIC", "wff": 4},
+  "watch6": {"name": "Galaxy Watch6 (40 e 44 mm)", "brand": "GALAXY", "label": "WATCH6", "wff": 4},
+  "generic": {"name": "Outro relógio redondo com Wear OS 5.1 ou mais novo", "brand": "", "label": "", "wff": 3}
+}

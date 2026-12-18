@@ -1,0 +1,12 @@
+.gradle/
+.toolchain/
+build/
+local.properties
+*.jks
+*.keystore
+__pycache__/
+notas/
+
+# Gerados pelos scripts em tools/
+tools/art/brasa/
+tools/art/faisca/
